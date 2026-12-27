@@ -1,6 +1,9 @@
 url: https://ggumap.jeroenjanssens.com/
 template:
   bootstrap: 5
+  includes:
+    in_header: |
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dd1db00dcad3481a9186ee5748cbbcb4"}'></script>
 
 reference:
   - title: Layers
