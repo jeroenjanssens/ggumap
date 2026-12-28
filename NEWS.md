@@ -2,6 +2,8 @@
 
 * The native routines can now only be called through their registered symbols
   (`R_forceSymbols()`), as CRAN's checks ask.
+* Fixed a crash on Windows when ggumap is built from source with Rust 1.101
+  or newer, which the linker of Rtools45 does not fully support.
 
 # ggumap 0.1.0
 

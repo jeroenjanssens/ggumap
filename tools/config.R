@@ -77,6 +77,16 @@ cfg <- if (is_debug) "debug" else "release"
 # read in the Makevars.in file checking
 is_windows <- .Platform[["OS.type"]] == "windows"
 
+# Since Rust 1.101, *-windows-gnu targets use native thread-local storage
+# (rust-lang/rust#159021). The linker of Rtools45 (binutils 2.43.1; Rust asks
+# for 2.44) links it incorrectly: any access to a thread-local crashes R,
+# unless the DLL is loaded at its preferred address.
+.tls_flags <- ifelse(
+  is_windows && utils::compareVersion(current_rust_version, "1.101") >= 0,
+  "-Wl,--disable-dynamicbase",
+  ""
+)
+
 # if windows we replace in the Makevars.win.in
 mv_fp <- ifelse(
   is_windows,
@@ -107,7 +117,8 @@ new_txt <- gsub("@CRAN_FLAGS@", .cran_flags, mv_txt) |>
   gsub("@LIBDIR@", .libdir, x = _) |>
   gsub("@TARGET@", .target, x = _) |>
   gsub("@PANIC_EXPORTS@", .panic_exports, x = _) |>
-  gsub("@GENERATE_WRAPPERS@", .generate_wrappers, x = _)
+  gsub("@GENERATE_WRAPPERS@", .generate_wrappers, x = _) |>
+  gsub("@TLS_FLAGS@", .tls_flags, x = _)
 
 message("Writing `", mv_ofp, "`.")
 con <- file(mv_ofp, open = "wb")
