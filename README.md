@@ -61,7 +61,10 @@ pak::pak("jeroenjanssens/ggumap")
 
 Building from source, which includes the development version, needs a
 Rust toolchain (rustc \>= 1.90); see
-<https://rust-lang.org/tools/install/>.
+<https://rust-lang.org/tools/install/>. On Windows, ggumap 0.1.0 crashes
+R when it is built with Rust 1.101 or newer: use the binary from CRAN,
+the development version, or Rust 1.100
+(`rustup default 1.100-x86_64-pc-windows-gnu`).
 
 ## Usage
 
