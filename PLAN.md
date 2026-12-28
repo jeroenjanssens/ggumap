@@ -70,10 +70,10 @@ Status legend: [x] done, [ ] to do, [~] needs Jeroen.
       code, Rust, examples/tests/threads, test environments with exact
       versions, results.
 - [x] 5.2 Submitted (2026-11-25, 0fbba8b) and confirmed by the maintainer.
-- [~] 5.3 Answer reviewers. Every resubmission bumps the version
+- [x] 5.3 Answer reviewers. Every resubmission bumps the version
       (0.1.1, ...) and gets a "Resubmission" section; never move tags.
-- [ ] 5.4 After acceptance: tag v0.1.0, GitHub release,
-      `usethis::use_dev_version()`, CRAN badge in README.
+- [x] 5.4 After acceptance: tag v0.1.0 (0fbba8b, the submitted commit),
+      GitHub release, development version, CRAN badge in README.
 
 ## Log
 
@@ -206,3 +206,15 @@ Status legend: [x] done, [ ] to do, [~] needs Jeroen.
 * 2026-11-25: R CMD check and test coverage no longer run for commits
   that only change files outside the package (paths-ignore, ccf5844),
   after three red runs caused by GitHub not providing a macOS runner.
+* 2026-12-28: ggumap 0.1.0 is on CRAN. First check results: OK on all four
+  macOS flavours, including both oldrel ones (rustc on oldrel arm64 is now
+  1.91.1, so the "Minimum Rust version" caveat in cran-comments.md is
+  outdated); Fedora clang and gcc: 1 NOTE, "Please ensure forceSymbols =
+  TRUE in 'ggumap.so'". Windows and Debian: no results yet.
+* 2026-12-28: fixed that NOTE in the development version with
+  `R_forceSymbols()` in src/entrypoint.c. Local `--as-cran` without the
+  PDF manual (R 4.6.2): 0 errors, 0 warnings, 1 note (development version
+  number). Not yet confirmed on Fedora.
+* 2026-12-28: test-interrupt.R failed once ("finished 2") while an R CMD
+  check ran alongside it, then passed 4 of 4 times on its own, as it did
+  with 0.1.0. It interrupts after a fixed 6 seconds, so it depends on timing.
