@@ -1,6 +1,6 @@
 Package: ggumap
 Title: UMAP Layers for 'ggplot2'
-Version: 0.1.0
+Version: 0.1.0.9000
 Authors@R: c(
     person("Jeroen", "Janssens", , "jeroen@jeroenjanssens.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-5878-8924")),
