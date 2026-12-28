@@ -5,6 +5,8 @@
 
 <!-- badges: start -->
 
+[![CRAN
+status](https://www.r-pkg.org/badges/version/ggumap)](https://CRAN.R-project.org/package=ggumap)
 [![R-CMD-check](https://github.com/jeroenjanssens/ggumap/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/jeroenjanssens/ggumap/actions/workflows/R-CMD-check.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/jeroenjanssens/ggumap/graph/badge.svg)](https://app.codecov.io/gh/jeroenjanssens/ggumap)
@@ -44,13 +46,22 @@ ggplot(palmerpenguins::penguins, aes(colour = species)) +
 
 ## Installation
 
-ggumap needs a Rust toolchain (rustc \>= 1.90) to build from source; see
-<https://rust-lang.org/tools/install/>.
+Install ggumap from [CRAN](https://cran.r-project.org/package=ggumap):
+
+``` r
+install.packages("ggumap")
+```
+
+Or install the development version from GitHub:
 
 ``` r
 # install.packages("pak")
 pak::pak("jeroenjanssens/ggumap")
 ```
+
+Building from source, which includes the development version, needs a
+Rust toolchain (rustc \>= 1.90); see
+<https://rust-lang.org/tools/install/>.
 
 ## Usage
 
