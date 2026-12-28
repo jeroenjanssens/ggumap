@@ -1,5 +1,8 @@
 # ggumap (development version)
 
+* The native routines can now only be called through their registered symbols
+  (`R_forceSymbols()`), as CRAN's checks ask.
+
 # ggumap 0.1.0
 
 * Initial release.
