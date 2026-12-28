@@ -218,3 +218,18 @@ Status legend: [x] done, [ ] to do, [~] needs Jeroen.
 * 2026-12-28: test-interrupt.R failed once ("finished 2") while an R CMD
   check ran alongside it, then passed 4 of 4 times on its own, as it did
   with 0.1.0. It interrupts after a fixed 6 seconds, so it depends on timing.
+* 2026-12-28: "windows-latest (release)" fails on main and on v0.1.0 since
+  Rust 1.101 (stable since 2026-12-24): every call into Rust segfaults.
+  Rust 1.101 uses native thread-local storage on *-windows-gnu
+  (rust-lang/rust#159021), which needs binutils >= 2.44; Rtools45 has
+  2.43.1. Reproduced without R, extendr or ggumap: same GCC and runtime,
+  ld 2.43.1 crashes, ld 2.47 works.
+* 2026-12-28: fix: link with `-Wl,--disable-dynamicbase` on Windows when
+  rustc >= 1.101 (tools/config.R). Full check OK with 1.101, MSVC and GNU
+  hosts (unconditional flag, temporary branch, deleted). Remaining risk
+  (untested): Windows can still move the DLL if its address is taken.
+* 2026-12-28: CRAN: r-devel and r-oldrel Windows OK, with binaries.
+* [ ] Release 0.1.1 (forceSymbols, Rust 1.101 on Windows) in a month or two;
+  sooner if CRAN's Windows machines move to Rust >= 1.101.
+* [ ] Report the linker problem to Rtools and extendr.
+* [ ] Remove the flag when Rtools ships binutils >= 2.44.
